@@ -1,0 +1,63 @@
+56
+  |#                                                 |   1/298 -   0.00MB/s[K  |##############################                    | 175/298 -   4.18GB/s[K  |##################################################| 298/298 -   4.46GB/s[K
+[I] loading tensors completed, taking 0.40s (read: 0.32s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.00s) --- model_loader.cpp:1520
+[I] encode_prompt completed in 10.45 s --- executor.cpp:22
+[I] running in Flux FLOW mode --- denoising_parameterization.cpp:72
+[I] get_sigmas with Flux2 scheduler --- denoiser.hpp:1188
+[I] sampling started: method=euler, steps=4 --- sampling.cpp:59
+  |============>                                     | 1/4 -  67.08s/it - ETA 03:21[K  |=========================>                        | 2/4 -  67.01s/it - ETA 02:14[K  |=====================================>            | 3/4 -  67.13s/it - ETA 01:07[K  |==================================================| 4/4 -  66.52s/it[K
+[I] sample completed in 267.77 s --- executor.cpp:22
+[I] vae_decode completed in 135.27 s --- executor.cpp:22
+[I] DGL execution completed in 414.11 s --- executor.cpp:22
+[I] save result image 0 to '/tmp/tmpoaaxwtug.png' (success) --- main.cpp:481
+[I] 1/1 images saved --- main.cpp:557
+imagem melhorada -> fotos/a01.jpg 1080x1920
+/home/runner/work/laboratorio-livros-digitais/laboratorio-livros-digitais/.sd/sd-cli --diffusion-model /home/runner/work/laboratorio-livros-digitais/laboratorio-livros-digitais/.sd/flux-2-klein-4b-Q4_K_M.gguf ...
+== a02
+load_backend: loaded CPU backend from /home/runner/work/laboratorio-livros-digitais/laboratorio-livros-digitais/.sd/libggml-cpu-icelake.so
+[I] Detected model family: Flux.2 klein (flux-2-klein-4b-Q4_K_M.gguf) --- generation.cpp:139
+[I] conv2d direct auto: CPU -> off (no implicit GEMM path) --- conv_direct.cpp:90
+[I] conv3d direct auto: CPU -> off (no implicit GEMM path) --- conv_direct.cpp:90
+[I] Diffusion model weights: 2483.65 MiB --- model_runtime.cpp:506
+[I] Conditioner model weights: 2375.91 MiB --- model_runtime.cpp:506
+[I] using VAE for encoding / decoding --- component_builders.cpp:187
+[I] VAE weights: 160.43 MiB --- model_runtime.cpp:506
+[I] loading 298/398 tensors from /home/runner/work/laboratorio-livros-digitais/laboratorio-livros-digitais/.sd/Qwen3-4B-Q4_K_M.gguf --- model_loader.cpp:1256
+  |############################                      | 166/298 -   3.96GB/s[K  |##################################################| 298/298 -   4.47GB/s[K
+[I] loading tensors completed, taking 0.40s (read: 0.33s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.00s) --- model_loader.cpp:1520
+[I] encode_prompt completed in 10.43 s --- executor.cpp:22
+[I] running in Flux FLOW mode --- denoising_parameterization.cpp:72
+[I] get_sigmas with Flux2 scheduler --- denoiser.hpp:1188
+[I] sampling started: method=euler, steps=4 --- sampling.cpp:59
+  |============>                                     | 1/4 -  66.04s/it - ETA 03:18[K  |=========================>                        | 2/4 -  66.71s/it - ETA 02:12[K  |=====================================>            | 3/4 -  66.59s/it - ETA 01:06[K  |==================================================| 4/4 -  66.32s/it[K
+[I] sample completed in 265.68 s --- executor.cpp:22
+[I] vae_decode completed in 134.54 s --- executor.cpp:22
+[I] DGL execution completed in 411.29 s --- executor.cpp:22
+[I] save result image 0 to '/tmp/tmpsc7nuop6.png' (success) --- main.cpp:481
+[I] 1/1 images saved --- main.cpp:557
+imagem melhorada -> fotos/a02.jpg 1080x1920
+/home/runner/work/laboratorio-livros-digitais/laboratorio-livros-digitais/.sd/sd-cli --diffusion-model /home/runner/work/laboratorio-livros-digitais/laboratorio-livros-digitais/.sd/flux-2-klein-4b-Q4_K_M.gguf ...
+== a03
+load_backend: loaded CPU backend from /home/runner/work/laboratorio-livros-digitais/laboratorio-livros-digitais/.sd/libggml-cpu-icelake.so
+[I] Detected model family: Flux.2 klein (flux-2-klein-4b-Q4_K_M.gguf) --- generation.cpp:139
+[I] conv2d direct auto: CPU -> off (no implicit GEMM path) --- conv_direct.cpp:90
+[I] conv3d direct auto: CPU -> off (no implicit GEMM path) --- conv_direct.cpp:90
+[I] Diffusion model weights: 2483.65 MiB --- model_runtime.cpp:506
+[I] Conditioner model weights: 2375.91 MiB --- model_runtime.cpp:506
+[I] using VAE for encoding / decoding --- component_builders.cpp:187
+[I] VAE weights: 160.43 MiB --- model_runtime.cpp:506
+[I] loading 298/398 tensors from /home/runner/work/laboratorio-livros-digitais/laboratorio-livros-digitais/.sd/Qwen3-4B-Q4_K_M.gguf --- model_loader.cpp:1256
+  |##############################                    | 177/298 -   4.23GB/s[K  |##################################################| 298/298 -   4.47GB/s[K
+[I] loading tensors completed, taking 0.40s (read: 0.31s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.00s) --- model_loader.cpp:1520
+[I] encode_prompt completed in 10.19 s --- executor.cpp:22
+[I] running in Flux FLOW mode --- denoising_parameterization.cpp:72
+[I] get_sigmas with Flux2 scheduler --- denoiser.hpp:1188
+[I] sampling started: method=euler, steps=4 --- sampling.cpp:59
+  |============>                                     | 1/4 -  66.09s/it - ETA 03:18[K  |=========================>                        | 2/4 -  66.30s/it - ETA 02:12[K  |=====================================>            | 3/4 -  66.31s/it - ETA 01:06[K  |==================================================| 4/4 -  66.81s/it[K
+[I] sample completed in 265.53 s --- executor.cpp:22
+[I] vae_decode completed in 134.33 s --- executor.cpp:22
+[I] DGL execution completed in 410.65 s --- executor.cpp:22
+[I] save result image 0 to '/tmp/tmplyjfuhag.png' (success) --- main.cpp:481
+[I] 1/1 images saved --- main.cpp:557
+imagem melhorada -> fotos/a03.jpg 1080x1920
+/home/runner/work/laboratorio-livros-digitais/laboratorio-livros-digitais/.sd/sd-cli --diffusion-model /home/runner/work/laboratorio-livros-digitais/laboratorio-livros-digitais/.sd/flux-2-klein-4b-Q4_K_M.gguf ...

@@ -1,0 +1,46 @@
++ set -e
+++ dirname scripts/instalar_sd.sh
++ cd scripts/..
++ mkdir -p .sd
++ cd .sd
++ '[' '!' -x sd-cli ']'
+++ curl -s https://api.github.com/repos/leejet/stable-diffusion.cpp/releases/latest
+++ python3 -c $'\nimport sys,json\na=json.load(sys.stdin)[\'assets\']\nc=[x[\'browser_download_url\'] for x in a if \'linux\' in x[\'name\'].lower() and x[\'name\'].endswith(\'.zip\') and not any(k in x[\'name\'].lower() for k in (\'cuda\',\'rocm\',\'vulkan\',\'arm\',\'aarch\',\'win\',\'macos\',\'sycl\'))]\nprint(c[0] if c else \'\')'
++ URL=https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1257-9496c7b/sd-master-9496c7b-bin-Linux-Ubuntu-24.04-x86_64.zip
++ '[' -n https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1257-9496c7b/sd-master-9496c7b-bin-Linux-Ubuntu-24.04-x86_64.zip ']'
++ echo 'binario: https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1257-9496c7b/sd-master-9496c7b-bin-Linux-Ubuntu-24.04-x86_64.zip'
+binario: https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1257-9496c7b/sd-master-9496c7b-bin-Linux-Ubuntu-24.04-x86_64.zip
++ curl -sL https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1257-9496c7b/sd-master-9496c7b-bin-Linux-Ubuntu-24.04-x86_64.zip -o sd.zip
++ unzip -oq sd.zip
++ rm sd.zip
+++ find . -name sd-cli -o -name sd
+++ head -1
++ F=./sd-cli
++ '[' -n ./sd-cli ']'
+++ realpath ./sd-cli
+++ realpath -m ./sd-cli
++ '[' /home/runner/work/laboratorio-livros-digitais/laboratorio-livros-digitais/.sd/sd-cli '!=' /home/runner/work/laboratorio-livros-digitais/laboratorio-livros-digitais/.sd/sd-cli ']'
++ chmod +x sd-cli
++ '[' '!' -x sd-cli ']'
++ dl https://huggingface.co/unsloth/FLUX.2-klein-4B-GGUF/resolve/main/flux-2-klein-4b-Q4_K_M.gguf flux-2-klein-4b-Q4_K_M.gguf
++ '[' -s flux-2-klein-4b-Q4_K_M.gguf ']'
++ curl -sL --retry 3 https://huggingface.co/unsloth/FLUX.2-klein-4B-GGUF/resolve/main/flux-2-klein-4b-Q4_K_M.gguf -o flux-2-klein-4b-Q4_K_M.gguf
++ ls -la flux-2-klein-4b-Q4_K_M.gguf
+-rw-r--r-- 1 runner runner 2604311104 Dec 18 10:26 flux-2-klein-4b-Q4_K_M.gguf
++ dl https://huggingface.co/Comfy-Org/vae-text-encorder-for-flux-klein-4b/resolve/main/split_files/vae/flux2-vae.safetensors flux2-vae.safetensors
++ '[' -s flux2-vae.safetensors ']'
++ curl -sL --retry 3 https://huggingface.co/Comfy-Org/vae-text-encorder-for-flux-klein-4b/resolve/main/split_files/vae/flux2-vae.safetensors -o flux2-vae.safetensors
++ ls -la flux2-vae.safetensors
+-rw-r--r-- 1 runner runner 336211292 Dec 18 10:26 flux2-vae.safetensors
++ dl https://huggingface.co/unsloth/Qwen3-4B-GGUF/resolve/main/Qwen3-4B-Q4_K_M.gguf Qwen3-4B-Q4_K_M.gguf
++ '[' -s Qwen3-4B-Q4_K_M.gguf ']'
++ curl -sL --retry 3 https://huggingface.co/unsloth/Qwen3-4B-GGUF/resolve/main/Qwen3-4B-Q4_K_M.gguf -o Qwen3-4B-Q4_K_M.gguf
++ ls -la Qwen3-4B-Q4_K_M.gguf
+-rw-r--r-- 1 runner runner 2497281312 Dec 18 10:26 Qwen3-4B-Q4_K_M.gguf
++ ./sd-cli --help
++ head -3
+stable-diffusion.cpp version unknown, commit 9496c7b
+Usage: ./sd-cli [options]
+
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   64G   81G  45% /
