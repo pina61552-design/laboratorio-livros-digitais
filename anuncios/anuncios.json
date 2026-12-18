@@ -1,0 +1,20 @@
+[
+  {
+    "id": "a01",
+    "titulo": "115 livros no teu telemóvel",
+    "subtitulo": "Romance, aventura, mistério, finanças e desenvolvimento pessoal. Tudo num só pacote por 1000 Kz.",
+    "prompt": "realistic candid photo of a young African woman smiling while reading on her smartphone, sitting on a sofa in a warm cosy living room, soft window light, shallow depth of field, vertical, no text"
+  },
+  {
+    "id": "a02",
+    "titulo": "Lê onde quiseres",
+    "subtitulo": "No autocarro, em casa ou no intervalo. Os teus livros sempre contigo.",
+    "prompt": "realistic photo of a young African man reading a book on his phone on a bus, golden hour light through the window, natural expression, shallow depth of field, vertical, no text"
+  },
+  {
+    "id": "a03",
+    "titulo": "Aprende a mexer no dinheiro",
+    "subtitulo": "Entre os 115 livros do pacote há títulos de finanças e desenvolvimento pessoal. 1000 Kz, pagamento único.",
+    "prompt": "realistic photo of a focused young African man at a wooden desk with a smartphone and a notebook, bright morning light, calm and motivated mood, vertical, no text"
+  }
+]

@@ -1,0 +1,34 @@
+name: Criar anuncios (so gera, nao publica)
+on:
+  workflow_dispatch:
+jobs:
+  anuncios:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: |
+          sudo apt-get update -y && sudo apt-get install -y ffmpeg fonts-dejavu-core jq
+          pip install -q pillow numpy
+      - uses: actions/cache@v4
+        with: { path: .sd, key: sd-flux2-klein-v2 }
+      - name: Instalar gerador de imagens (so demora na 1a vez)
+        run: bash scripts/instalar_sd.sh
+      - name: Gerar as fotos
+        run: |
+          mkdir -p fotos
+          jq -r '.[] | [.id, .prompt] | @tsv' anuncios/anuncios.json | while IFS=$'\t' read -r ID PROMPT; do
+            echo "== $ID"; python3 scripts/imagem_local.py "$PROMPT" "fotos/$ID.jpg" 1080x1920
+          done
+      - name: Montar anuncios
+        run: python3 scripts/anuncio.py anuncios/anuncios.json fotos anuncios_prontos
+      - uses: actions/upload-artifact@v4
+        with: { name: anuncios-prontos, path: "anuncios_prontos/" }
+      - name: Guardar no repositorio
+        run: |
+          git config user.name "lab-bot"; git config user.email "bot@users.noreply.github.com"
+          git add anuncios_prontos fotos && git commit -m "anuncios de teste" || true
+          git pull --rebase -q || true; git push || true

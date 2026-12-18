@@ -1,0 +1,28 @@
+name: Imagem local (FLUX.2 Klein, sem marca de agua)
+on:
+  workflow_dispatch:
+    inputs:
+      prompt: { description: 'Descricao da imagem (em ingles)', required: true, default: 'realistic close-up photo of a tiger face, natural light, sharp focus, vertical' }
+jobs:
+  img:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pillow numpy
+      - uses: actions/cache@v4
+        with: { path: .sd, key: sd-flux2-klein-v2 }
+      - name: Instalar (so demora na 1a vez)
+        run: bash scripts/instalar_sd.sh 2>&1 | tee log.txt
+      - name: Gerar
+        run: |
+          mkdir -p assets/geradas; free -m | tee -a log.txt
+          /usr/bin/time -v python3 scripts/imagem_local.py "${{ inputs.prompt }}" assets/geradas/local_teste.jpg 1080x1920 2>&1 | tee -a log.txt | tail -40
+      - name: Publicar
+        if: always()
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          F=""; [ -f assets/geradas/local_teste.jpg ] && F=assets/geradas/local_teste.jpg
+          tail -c 2500 log.txt > nota.txt
+          gh release create "imglocal-${{ github.run_id }}" $F --repo "${{ github.repository }}" --title "Imagem local ${{ github.run_id }}" --notes-file nota.txt
