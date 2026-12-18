@@ -16,13 +16,17 @@ jobs:
       - uses: actions/cache@v4
         with: { path: .sd, key: sd-flux2-klein-v2 }
       - name: Instalar gerador de imagens (so demora na 1a vez)
-        run: bash scripts/instalar_sd.sh
+        run: |
+          set -o pipefail
+          bash -x scripts/instalar_sd.sh 2>&1 | tee log_instalar.txt
+          df -h / | tee -a log_instalar.txt
       - name: Gerar as fotos
         run: |
+          set -o pipefail
           mkdir -p fotos
           jq -r '.[] | [.id, .prompt] | @tsv' anuncios/anuncios.json | while IFS=$'\t' read -r ID PROMPT; do
             echo "== $ID"; python3 scripts/imagem_local.py "$PROMPT" "fotos/$ID.jpg" 1080x1920
-          done
+          done 2>&1 | tee log_fotos.txt
       - name: Montar anuncios
         run: python3 scripts/anuncio.py anuncios/anuncios.json fotos anuncios_prontos
       - uses: actions/upload-artifact@v4
@@ -31,4 +35,11 @@ jobs:
         run: |
           git config user.name "lab-bot"; git config user.email "bot@users.noreply.github.com"
           git add anuncios_prontos fotos && git commit -m "anuncios de teste" || true
+          git pull --rebase -q || true; git push || true
+      - name: Guardar registos (para ver erros)
+        if: always()
+        run: |
+          mkdir -p registos; for f in log_instalar.txt log_fotos.txt; do [ -f $f ] && tail -c 6000 $f > registos/$f; done
+          git config user.name "lab-bot"; git config user.email "bot@users.noreply.github.com"
+          git add registos && git commit -m "registos" || true
           git pull --rebase -q || true; git push || true
